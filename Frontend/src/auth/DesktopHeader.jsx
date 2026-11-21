@@ -20,8 +20,8 @@ export default function DesktopHeader({ loggedIn = false, onLogout }) {
           className="flex items-center gap-2 text-xl font-semibold tracking-tight text-slate-800 cursor-pointer"
           onClick={() => navigate(loggedIn ? "/student" : "/")}
         >
-          <img src="/logo.png" alt="Targate Coaching Classes Logo" className="w-10 h-10 object-contain" />
-          Targate Coaching Classes
+          <img src="/logo.png" alt="Target Coaching Classes Logo" className="w-10 h-10 object-contain" />
+          Target Coaching Classes
         </div>
 
         {/* Right actions */}

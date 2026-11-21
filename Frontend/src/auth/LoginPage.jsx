@@ -53,7 +53,7 @@ export default function LoginPage() {
                     <div className="w-1/2 flex items-center justify-center">
                         <div className="w-full max-w-md">
                             <h1 className="text-[28px] font-bold text-slate-900 mb-1">Sign in</h1>
-                            <p className="text-[14px] text-slate-500 mb-8">to continue to Targate Coaching Classes</p>
+                            <p className="text-[14px] text-slate-500 mb-8">to continue to Target Coaching Classes</p>
 
                             {status.message && (
                                 <div

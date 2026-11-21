@@ -12,8 +12,8 @@ export default function DesktopLanding() {
       <header className="bg-white/80 backdrop-blur-md border-b border-slate-100">
         <div className="max-w-[1200px] mx-auto px-6 h-20 flex items-center justify-between">
           <div className="flex items-center gap-2 text-xl font-semibold tracking-tight text-slate-800">
-            <img src="/logo.png" alt="Targate Coaching Classes Logo" className="w-10 h-10 object-contain" />
-            Targate Coaching Classes
+            <img src="/logo.png" alt="Target Coaching Classes Logo" className="w-10 h-10 object-contain" />
+            Target Coaching Classes
           </div>
           <div className="flex items-center gap-4">
             <button
@@ -113,7 +113,7 @@ export default function DesktopLanding() {
             Get the learning app
           </h2>
           <p className="text-[18px] text-slate-600 font-medium leading-relaxed mb-10">
-            Download lessons and learn anytime, anywhere with the Targate Coaching Classes app
+            Download lessons and learn anytime, anywhere with the Target Coaching Classes app
           </p>
           <div className="flex flex-wrap items-center gap-4">
             <a href="#" className="hover:opacity-90 transition">
@@ -140,11 +140,11 @@ export default function DesktopLanding() {
           <div className="w-full md:w-[380px] flex flex-col justify-between">
             <div>
               <div className="flex items-center gap-2 text-[26px] font-semibold tracking-tight text-white mb-6">
-                <img src="/logo.png" alt="Targate Coaching Classes Logo" className="w-10 h-10 object-contain" />
-                <span className="text-[#08BD80]">Targate</span>
+                <img src="/logo.png" alt="Target Coaching Classes Logo" className="w-10 h-10 object-contain" />
+                <span className="text-[#08BD80]">Target</span>
               </div>
               <p className="text-[14px] font-medium leading-[1.8] mb-10 pr-4">
-                Targate Coaching Classes is democratising education, making it accessible to all. Join the revolution, learn on India's largest learning platform.
+                Target Coaching Classes is democratising education, making it accessible to all. Join the revolution, learn on India's largest learning platform.
               </p>
               <div className="flex gap-4">
                 <a href="#" className="hover:opacity-90 transition">
@@ -158,7 +158,7 @@ export default function DesktopLanding() {
 
             <div className="mt-16 md:mt-auto">
               <h5 className="text-[15px] font-semibold text-white mb-2">Reach out to us</h5>
-              <p className="text-[14px] font-medium leading-relaxed mb-4 max-w-[280px]">Get your questions answered about learning with Targate Coaching Classes.</p>
+              <p className="text-[14px] font-medium leading-relaxed mb-4 max-w-[280px]">Get your questions answered about learning with Target Coaching Classes.</p>
               <a href="tel:+919881626075" className="flex items-center gap-3 group mt-2">
                 <svg width="18" height="18" viewBox="0 0 24 24" fill="none" className="text-white"><path fillRule="evenodd" clipRule="evenodd" d="M10.0479 14.2293C8.87792 13.0593 7.99592 11.7493 7.40992 10.4203C7.28592 10.1393 7.35892 9.81032 7.57592 9.59332L8.39492 8.77432C9.06592 8.10332 9.06592 7.15432 8.47992 6.56832L7.30592 5.39532C6.52492 4.61432 5.25892 4.61432 4.47792 5.39532L3.82592 6.04632C3.08492 6.78732 2.77592 7.85632 2.97592 8.91632C3.46992 11.5293 4.98792 14.3903 7.43692 16.8393C9.88592 19.2883 12.7469 20.8063 15.3599 21.3003C16.4199 21.5003 17.4889 21.1913 18.2299 20.4503L18.8809 19.7993C19.6619 19.0183 19.6619 17.7523 18.8809 16.9713L17.7079 15.7983C17.1219 15.2123 16.1719 15.2123 15.5869 15.7983L14.6839 16.7023C14.4669 16.9193 14.1379 16.9923 13.8569 16.8683C12.5279 16.2813 11.2179 15.3983 10.0479 14.2293Z" stroke="currentColor" strokeWidth="1.125" strokeLinecap="round" strokeLinejoin="round"></path><path d="M12.9198 5.53043V3.19043" stroke="currentColor" strokeWidth="1.125" strokeLinecap="round" strokeLinejoin="round"></path><path d="M17.0897 7.18053L18.7397 5.54053" stroke="currentColor" strokeWidth="1.125" strokeLinecap="round" strokeLinejoin="round"></path><path d="M18.7499 11.3604H21.0799" stroke="currentColor" strokeWidth="1.125" strokeLinecap="round" strokeLinejoin="round"></path></svg>
                 <span className="text-[15px] font-semibold text-white transition">Call</span>
@@ -232,7 +232,7 @@ export default function DesktopLanding() {
 
         <div className="w-full border-t border-[#31363a] mt-auto">
           <div className="max-w-[1200px] mx-auto px-6 py-6 flex flex-col md:flex-row items-center justify-between">
-            <p className="text-[12px] font-medium">© 2026 Targate Coaching Classes Pvt Ltd</p>
+            <p className="text-[12px] font-medium">© 2026 Target Coaching Classes Pvt Ltd</p>
             <div className="flex gap-6 text-white/40">
               <a href="#" className="hover:text-white transition"><Facebook size={18} /></a>
               <a href="#" className="hover:text-white transition"><Youtube size={18} /></a>

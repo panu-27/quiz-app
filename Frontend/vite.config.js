@@ -9,7 +9,7 @@ import { VitePWA } from "vite-plugin-pwa";
 const isElectron = process.env.VITE_TARGET === "electron";
 
 export default defineConfig({
-  base: "./", // keeps asset paths relative — required for both Electron (file://) and PWA
+  base: isElectron ? "./" : "/", // Root base '/' for web/PWA so deep route refreshes find assets; relative './' only for Electron (file://)
 
   plugins: [
     react(),
@@ -25,7 +25,7 @@ export default defineConfig({
         name: "Nexus Quiz",
         short_name: "Quiz",
         description: "Online Quiz Examination System by @ArcheType20s",
-        start_url: "./",
+        start_url: "/",
         display: "standalone",
         background_color: "#ffffff",
         theme_color: "#2563eb",
