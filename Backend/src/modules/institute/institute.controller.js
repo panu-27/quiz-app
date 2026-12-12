@@ -1,4 +1,5 @@
 import * as service from "./institute.service.js";
+import * as pyqPapersService from "./pyqPapers.service.js";
 
 const execute = async (req, res, action, ...args) => {
   try {
@@ -28,3 +29,35 @@ export const removeTeacherFromBatch = (req, res) => execute(req, res, service.re
 
 export const getSyllabuses = (req, res) => execute(req, res, service.getSyllabuses);
 export const upsertSyllabus = (req, res) => execute(req, res, service.upsertSyllabus, req.body);
+
+// --- HSC PYQ PAPERS MANAGER ---
+export const getHscPyqSections = (req, res) =>
+  execute(req, res, pyqPapersService.getHscPyqSections);
+
+export const createHscPyqSection = (req, res) =>
+  execute(req, res, pyqPapersService.createHscPyqSection, req.body);
+
+export const renameHscPyqSection = (req, res) =>
+  execute(req, res, pyqPapersService.renameHscPyqSection, req.params.sectionId, req.body);
+
+export const deleteHscPyqSection = (req, res) =>
+  execute(req, res, pyqPapersService.deleteHscPyqSection, req.params.sectionId);
+
+export const uploadHscPyqPapers = (req, res) =>
+  execute(
+    req,
+    res,
+    pyqPapersService.uploadHscPyqPapers,
+    req.params.sectionId,
+    req.files,
+    req.body.titles
+  );
+
+export const deleteHscPyqPaper = (req, res) =>
+  execute(
+    req,
+    res,
+    pyqPapersService.deleteHscPyqPaper,
+    req.params.sectionId,
+    req.params.paperId
+  );

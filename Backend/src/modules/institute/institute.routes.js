@@ -2,6 +2,7 @@ import express from "express";
 import * as controller from "./institute.controller.js";
 import auth from "../../middlewares/auth.middleware.js";
 import role from "../../middlewares/role.middleware.js";
+import { uploadPyqPDF } from "../../middlewares/upload.middleware.js";
 
 const router = express.Router();
 
@@ -25,5 +26,24 @@ router.post("/remove-student-batch", auth, role(["INSTITUTE_ADMIN"]), controller
 router.post("/remove-teacher-batch", auth, role(["INSTITUTE_ADMIN"]), controller.removeTeacherFromBatch);
 router.delete("/batch/:id", auth, role(["INSTITUTE_ADMIN"]), controller.deleteBatch);
 router.delete("/teacher/:id", auth, role(["INSTITUTE_ADMIN"]), controller.deleteTeacher);
+
+// --- HSC PYQ PAPERS MANAGER ROUTES ---
+router.get("/pyq-papers", auth, role(["INSTITUTE_ADMIN"]), controller.getHscPyqSections);
+router.post("/pyq-papers/sections", auth, role(["INSTITUTE_ADMIN"]), controller.createHscPyqSection);
+router.patch("/pyq-papers/sections/:sectionId", auth, role(["INSTITUTE_ADMIN"]), controller.renameHscPyqSection);
+router.delete("/pyq-papers/sections/:sectionId", auth, role(["INSTITUTE_ADMIN"]), controller.deleteHscPyqSection);
+router.post(
+  "/pyq-papers/sections/:sectionId/upload",
+  auth,
+  role(["INSTITUTE_ADMIN"]),
+  uploadPyqPDF.array("files", 20),
+  controller.uploadHscPyqPapers
+);
+router.delete(
+  "/pyq-papers/sections/:sectionId/papers/:paperId",
+  auth,
+  role(["INSTITUTE_ADMIN"]),
+  controller.deleteHscPyqPaper
+);
 
 export default router;

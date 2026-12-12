@@ -1461,7 +1461,7 @@ export default function StudentDashboard({ initialCounsellor = false }) {
                           .share({
                             title: "Target Coaching Classes App",
                             text: "Join me on Target Coaching Classes to study together!",
-                            url: window.location.origin,
+                            url: `https://play.google.com/store/apps/details?id=com.targetcoachingclasses&pcampaignid=web_share`,
                           })
                           .catch(() => { });
                       } else {

@@ -143,8 +143,13 @@ const TopEducatorCard = ({ index, title, teacherImg, bg, isDark }) => (
   </div>
 );
 
-const VideoCard = ({ title, count, subject, author, bgColor, teacherImg, id, onClick, isLocked }) => (
-  <div onClick={isLocked ? undefined : onClick} className={`w-[196px] flex-shrink-0 bg-white dark:bg-[#151924] rounded-[16px] p-2 flex flex-col gap-3 shadow-[0_4px_20px_rgba(0,0,0,0.05)] dark:shadow-md border border-slate-200 dark:border-slate-800/50 transition-transform ${isLocked ? 'cursor-default' : 'cursor-pointer active:scale-95'}`}>
+const VideoCard = ({ title, count, subject, author, bgColor, teacherImg, onClick, isLocked }) => (
+  <div
+    onClick={onClick}
+    className={`w-[196px] flex-shrink-0 bg-white dark:bg-[#151924] rounded-[16px] p-2 flex flex-col gap-3 shadow-[0_4px_20px_rgba(0,0,0,0.05)] dark:shadow-md border border-slate-200 dark:border-slate-800/50 transition-transform ${
+      isLocked ? 'opacity-80 cursor-not-allowed' : 'cursor-pointer active:scale-95'
+    }`}
+  >
 
     {/* Stack Container */}
     <div className="relative pt-3">
@@ -176,9 +181,9 @@ const VideoCard = ({ title, count, subject, author, bgColor, teacherImg, id, onC
 
         {/* Faded Locked Overlay */}
         {isLocked && (
-          <div className="absolute inset-0 bg-black/40 z-20 flex items-center justify-center pointer-events-none">
-            <div className="bg-black/60 backdrop-blur-md p-2 rounded-full border border-white/10 shadow-[0_0_15px_rgba(0,0,0,0.6)]">
-              <Lock size={18} className="text-white opacity-90" />
+          <div className="absolute inset-0 bg-black/50 backdrop-blur-[1px] z-20 flex items-center justify-center pointer-events-none">
+            <div className="bg-black/60 backdrop-blur-md p-2.5 rounded-full border border-white/15 shadow-[0_0_15px_rgba(0,0,0,0.6)]">
+              <Lock size={18} className="text-white/85" />
             </div>
           </div>
         )}
@@ -188,9 +193,17 @@ const VideoCard = ({ title, count, subject, author, bgColor, teacherImg, id, onC
     {/* Text Content */}
     <div className="px-1.5 pb-1">
       <h3 className="text-slate-900 dark:text-white text-[13px] font-bold leading-snug mb-2 line-clamp-2">{title}</h3>
-      <div className="flex items-center gap-1.5 text-slate-500 dark:text-slate-400">
-        <ListVideo size={14} className="opacity-70" />
-        <span className="text-[12px] font-medium">{count} videos</span>
+      <div className="flex items-center justify-between text-slate-500 dark:text-slate-400">
+        <div className="flex items-center gap-1.5">
+          <ListVideo size={14} className="opacity-70" />
+          <span className="text-[12px] font-medium">{count} videos</span>
+        </div>
+        {isLocked && (
+          <span className="flex items-center gap-1 text-[10px] font-semibold text-slate-400 dark:text-slate-500 opacity-80">
+            <Lock size={11} />
+            Locked
+          </span>
+        )}
       </div>
     </div>
   </div>
@@ -205,6 +218,12 @@ export default function Prime({ initialCounsellor = false }) {
 
   const [activeFilter, setActiveFilter] = useState('Class 11th - JEE');
   const [showCounsellorModal, setShowCounsellorModal] = useState(false);
+  const [lockedToast, setLockedToast] = useState(false);
+
+  const handleLockedCourseClick = () => {
+    setLockedToast(true);
+    setTimeout(() => setLockedToast(false), 2000);
+  };
   const isCounsellorRoute = location.pathname === "/student/prime/counsellor";
   const isCounsellorOpen = isCounsellorRoute || (initialCounsellor && location.pathname.endsWith("/counsellor")) || showCounsellorModal;
 
@@ -393,7 +412,14 @@ export default function Prime({ initialCounsellor = false }) {
             <ChevronRight size={18} className="text-[#C084FC]" />
           </div>
           <div className="flex gap-4 overflow-x-auto overflow-y-hidden hide-scrollbar pb-6 pt-2 -mx-4 px-4">
-            {SYLLABUS_VIDEOS.map(video => <VideoCard key={video.id} {...video} isLocked={user?.approved === false} onClick={() => navigate(`/student/prime/course/${video.id}`, { state: { from: location.pathname } })} />)}
+            {SYLLABUS_VIDEOS.map(video => (
+              <VideoCard
+                key={video.id}
+                {...video}
+                isLocked={true}
+                onClick={handleLockedCourseClick}
+              />
+            ))}
           </div>
         </div>
 
@@ -406,11 +432,26 @@ export default function Prime({ initialCounsellor = false }) {
             <ChevronRight size={18} className="text-[#C084FC]" />
           </div>
           <div className="flex gap-4 overflow-x-auto overflow-y-hidden hide-scrollbar pb-6 pt-2 -mx-4 px-4">
-            {PYQ_VIDEOS.map(video => <VideoCard key={video.id} {...video} isLocked={user?.approved === false} onClick={() => navigate(`/student/prime/course/${video.id}`, { state: { from: location.pathname } })} />)}
+            {PYQ_VIDEOS.map(video => (
+              <VideoCard
+                key={video.id}
+                {...video}
+                isLocked={true}
+                onClick={handleLockedCourseClick}
+              />
+            ))}
           </div>
         </div>
 
       </div>
+
+      {/* Locked Toast */}
+      {lockedToast && (
+        <div className="fixed bottom-24 left-1/2 -translate-x-1/2 z-[120] bg-slate-900/90 text-white px-4 py-2 rounded-full text-xs font-bold flex items-center gap-1.5 shadow-lg border border-white/10 backdrop-blur-md">
+          <Lock size={12} className="text-amber-400" />
+          <span>Locked — Coming Soon</span>
+        </div>
+      )}
 
       {/* ══ COUNSELLOR MODAL ══ */}
       <CounsellorModal

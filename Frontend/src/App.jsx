@@ -34,8 +34,6 @@ import StudentVersionGate from "./student/Studentversiongate"; // ← NEW
 import StudentSubscription from "./student/StudentSubscription";
 import NoticeBoard from "./student/NoticeBoard";
 import Prime from "./student/Prime";
-import PrimeCourse from "./student/PrimeCourse";
-import PrimeVideo from "./student/PrimeVideo";
 import ListedAttempts from "./student/ListedAttempts";
 import PdfViewerPage from "./student/PdfViewerPage";
 import SettingsPage from "./student/SettingsPage";
@@ -410,8 +408,8 @@ export default function App() {
             <Route path="notices/image" element={<NoticeBoard />} />
             <Route path="prime" element={<Prime />} />
             <Route path="prime/counsellor" element={<Prime initialCounsellor={true} />} />
-            <Route path="prime/course/:courseId" element={<PrimeCourse />} />
-            <Route path="prime/video/:videoId" element={<PrimeVideo />} />
+            <Route path="prime/course/:courseId" element={<Navigate to="/student/prime" replace />} />
+            <Route path="prime/video/:videoId" element={<Navigate to="/student/prime" replace />} />
             <Route path="settings" element={<SettingsPage />} />
             <Route path="settings/logout" element={<SettingsPage initialLogout={true} />} />
             <Route path="downloads" element={<StudentDownloads />} />

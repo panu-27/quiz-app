@@ -94,7 +94,7 @@ export default function FeedbackPage() {
         <button
           onClick={() => {
             navigate("/student");
-            window.open('https://en.wikipedia.org', '_blank');
+            window.open('https://play.google.com/store/apps/details?id=com.targetcoachingclasses&pcampaignid=web_share', '_blank');
           }}
           className={`w-full py-3 font-bold text-base active:scale-[0.98] transition-all shadow-none rounded-[12px] text-center ${theme === 'dark' ? 'bg-white text-black hover:bg-slate-100' : 'bg-slate-900 text-white hover:bg-slate-800'
             }`}

@@ -70,5 +70,6 @@ router.post(
 
 router.get("/my-library", auth, role(["STUDENT"]), controller.getMyLibrary);
 router.get("/my-syllabus", auth, role(["STUDENT"]), controller.getMySyllabus);
+router.get("/hsc-pyq-papers", auth, role(["STUDENT"]), controller.getHscPyqPapers);
 
 export default router;

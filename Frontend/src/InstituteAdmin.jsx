@@ -10,6 +10,7 @@ import { useNavigate } from "react-router-dom";
 import { useAuth } from "./context/AuthContext";
 import { BookOpen, Calculator, FlaskConical, ClipboardList, Lock, ChevronDown, ChevronRight, ChevronUp, Loader2 } from 'lucide-react';
 import SyllabusManager from "./admin/SyllabusManager";
+import PyqPapersManager from "./admin/PyqPapersManager";
 
 const CATEGORIES = [
     {
@@ -315,6 +316,12 @@ export default function InstituteAdmin() {
       label: "Syllabus",
       icon: "/nav/batch.svg", 
       bg: "bg-pink-100 text-pink-700"
+    },
+    {
+      key: "PYQ_PAPERS",
+      label: "PYQ Papers",
+      icon: "/nav/batch.svg",
+      bg: "bg-amber-100 text-amber-700"
     }
   ];
 
@@ -477,20 +484,22 @@ export default function InstituteAdmin() {
 
 
       {/* SEARCH */}
-      <div className="max-w-7xl mx-auto px-4 sm:px-18 xl:px-48 2xl:px-18 mt-6">
-        <div className="relative group">
-          {/* Clean, minimalist magnifying glass */}
-          <MagnifyingGlassIcon className="absolute left-4 top-1/2 -translate-y-1/2 w-5 h-5 text-slate-400 pointer-events-none" />
+      {activeTab !== "SYLLABUS" && activeTab !== "PYQ_PAPERS" && (
+        <div className="max-w-7xl mx-auto px-4 sm:px-18 xl:px-48 2xl:px-18 mt-6">
+          <div className="relative group">
+            {/* Clean, minimalist magnifying glass */}
+            <MagnifyingGlassIcon className="absolute left-4 top-1/2 -translate-y-1/2 w-5 h-5 text-slate-400 pointer-events-none" />
 
-          <input
-            type="text"
-            placeholder={`Search ${activeTab.toLowerCase()}...`}
-            value={searchQuery}
-            onChange={(e) => setSearchQuery(e.target.value)}
-            className="w-full px-12 py-3 border border-slate-300 rounded-xl text-sm placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-slate-200 transition-all bg-white"
-          />
+            <input
+              type="text"
+              placeholder={`Search ${activeTab.toLowerCase()}...`}
+              value={searchQuery}
+              onChange={(e) => setSearchQuery(e.target.value)}
+              className="w-full px-12 py-3 border border-slate-300 rounded-xl text-sm placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-slate-200 transition-all bg-white"
+            />
+          </div>
         </div>
-      </div>
+      )}
 
       {/* MAIN LIST */}
       <main className="max-w-7xl mx-auto p-4 md:p-8 sm:px-18 md:px-16 xl:px-48 2xl:px-18">
@@ -498,7 +507,7 @@ export default function InstituteAdmin() {
           <div className="text-center py-20 font-bold text-slate-300 animate-pulse tracking-widest text-xs md:text-sm">SYNCHRONIZING...</div>
         ) : (
           <div className="bg-transparent  sm:bg-white sm:border sm:border-slate-200 rounded-xl overflow-hidden sm:shadow-sm">
-            {activeTab !== "SYLLABUS" && (
+            {activeTab !== "SYLLABUS" && activeTab !== "PYQ_PAPERS" && (
               <div className="hidden md:grid grid-cols-12 bg-slate-50 border-b border-slate-200 px-6 py-3 text-[11px] font-bold text-slate-500 uppercase tracking-wider">
                 <div className="col-span-4 text-red-600 italic">INDEXING</div>
                 <div className="col-span-5 text-green-500 italic">ALLOCATION</div>
@@ -506,9 +515,13 @@ export default function InstituteAdmin() {
               </div>
             )}
 
-            <div className={activeTab === "SYLLABUS" ? "" : "divide-y divide-slate-100"}>
+            <div className={activeTab === "SYLLABUS" || activeTab === "PYQ_PAPERS" ? "" : "divide-y divide-slate-100"}>
               {activeTab === "SYLLABUS" && (
                 <SyllabusManager classes={uniqueClasses} />
+              )}
+
+              {activeTab === "PYQ_PAPERS" && (
+                <PyqPapersManager />
               )}
 
               {activeTab === "BATCHES" && (() => {

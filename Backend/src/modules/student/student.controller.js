@@ -1,4 +1,5 @@
 import * as service from "./student.service.js";
+import * as pyqPapersService from "../institute/pyqPapers.service.js";
 import Test from "../test/test.model.js";
 import TestAttempt from "../test/testAttempt.model.js";
 import Leaderboard from "../test/leaderboard.model.js";
@@ -317,5 +318,15 @@ export const getTestInfo = async (req, res) => {
   } catch (err) {
     console.error("Error in getTestInfo:", err);
     res.status(500).json({ message: "Server Error", error: err.message });
+  }
+};
+
+export const getHscPyqPapers = async (req, res) => {
+  try {
+    const sections = await pyqPapersService.getHscPyqSections(req.user);
+    res.json(sections);
+  } catch (err) {
+    console.error("Error in getHscPyqPapers:", err);
+    res.status(400).json({ message: err.message });
   }
 };
